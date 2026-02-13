@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>💕 Créateur de Cartes Saint-Valentin</title>
+    <link rel="stylesheet" href="../css/main.css">
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;600;700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="hearts-background">
+        <div class="heart heart1">💖</div>
+        <div class="heart heart2">💕</div>
+        <div class="heart heart3">💝</div>
+        <div class="heart heart4">💗</div>
+        <div class="heart heart5">💓</div>
+        <div class="heart heart6">💖</div>
+        <div class="heart heart7">💕</div>
+        <div class="heart heart8">💝</div>
+    </div>
+
+    <div class="container">
+        <div class="card romantic">
+            <h1 class="title">
+                <span class="sparkle">✨</span>
+                Créateur de Cartes Saint-Valentin
+                <span class="sparkle">✨</span>
+            </h1>
+            
+            <div class="message">
+                <p>Créez une carte personnalisée pour votre Valentine ! 💕</p>
+                <p class="subtitle">Remplissez le formulaire, puis choisissez une activité ensemble !</p>
+            </div>
+
+            <form id="valentine-form" class="card-form">
+                <div class="form-group">
+                    <label for="sender-name">Votre prénom</label>
+                    <input type="text" id="sender-name" name="senderName" required placeholder="Alice">
+                </div>
+                
+                <div class="form-group">
+                    <label for="recipient-name">Prénom de votre Valentine</label>
+                    <input type="text" id="recipient-name" name="recipientName" required placeholder="Bob">
+                </div>
+                
+                <div class="form-group">
+                    <label for="sender-email">Votre email</label>
+                    <input type="email" id="sender-email" name="senderEmail" placeholder="alice@exemple.com">
+                </div>
+                
+                <div class="form-group">
+                    <label for="card-message">Message personnalisé</label>
+                    <textarea id="card-message" name="message" placeholder="Veux-tu être ma Valentine ? 💕" rows="3"></textarea>
+                </div>
+                
+                <div class="form-group">
+                    <label for="card-style">Style de carte</label>
+                    <select id="card-style" name="cardStyle">
+                        <option value="romantic">💕 Romantique</option>
+                        <option value="elegant">✨ Élégant</option>
+                        <option value="modern">🎯 Moderne</option>
+                        <option value="playful">🎉 Amusant</option>
+                    </select>
+                </div>
+                
+                <div class="buttons-container">
+                    <button type="submit" class="btn btn-primary">
+                        💕 Créer ma carte Saint-Valentin
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="../js/app.js?v=20260213"></script>
+</body>
+</html>

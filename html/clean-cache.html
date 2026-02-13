@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>🧹 Nettoyage Cache et Storage</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 600px; margin: 50px auto; padding: 20px; }
+        .btn { background: #e91e63; color: white; border: none; padding: 10px 20px; border-radius: 5px; cursor: pointer; margin: 5px; }
+        .btn-danger { background: #dc3545; }
+        .result { background: #f8f9fa; padding: 15px; border-radius: 5px; margin: 15px 0; }
+    </style>
+</head>
+<body>
+    <h1>🧹 Nettoyage Cache et Storage</h1>
+    
+    <div>
+        <h2>LocalStorage</h2>
+        <button class="btn" onclick="showStorage()">Voir contenu</button>
+        <button class="btn btn-danger" onclick="clearStorage()">Vider localStorage</button>
+        <button class="btn btn-danger" onclick="clearSession()">Vider sessionStorage</button>
+        <button class="btn btn-danger" onclick="clearAll()">Tout vider</button>
+        <div id="storage-content" class="result"></div>
+    </div>
+    
+    <div>
+        <h2>Navigation</h2>
+        <button class="btn" onclick="window.location.href='test-simple.html'">Test Simple</button>
+        <button class="btn" onclick="window.location.href='index.html'">Index Original</button>
+        <button class="btn" onclick="window.location.href='card.html'">Card Page</button>
+    </div>
+    
+    <script>
+        function showStorage() {
+            const local = localStorage.getItem('valentineCards');
+            const session = sessionStorage.getItem('currentCardId');
+            
+            document.getElementById('storage-content').innerHTML = `
+                <strong>localStorage.valentineCards:</strong><br>
+                <pre>${local || 'VIDE'}</pre>
+                
+                <strong>sessionStorage.currentCardId:</strong><br>
+                <pre>${session || 'VIDE'}</pre>
+                
+                <strong>Toutes les clés localStorage:</strong><br>
+                ${Object.keys(localStorage).join(', ') || 'AUCUNE'}
+            `;
+        }
+        
+        function clearStorage() {
+            localStorage.removeItem('valentineCards');
+            localStorage.removeItem('valentine_cards'); // Au cas où
+            alert('✅ localStorage vidé');
+            showStorage();
+        }
+        
+        function clearSession() {
+            sessionStorage.clear();
+            alert('✅ sessionStorage vidé');
+            showStorage();
+        }
+        
+        function clearAll() {
+            localStorage.clear();
+            sessionStorage.clear();
+            alert('✅ Tout vidé - Cache et Storage');
+            showStorage();
+        }
+        
+        // Afficher au chargement
+        window.addEventListener('load', showStorage);
+    </script>
+</body>
+</html>

@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>🎭 Test Animations - Bouton "Non"</title>
+    <link rel="stylesheet" href="../css/main.css">
+    <style>
+        /* Copie des animations pour le test */
+        @keyframes shake {
+            0%, 20%, 40%, 60%, 80%, 100% { transform: translateX(0); }
+            10%, 30%, 50%, 70%, 90% { transform: translateX(-10px); }
+        }
+        
+        @keyframes bounce {
+            0%, 20%, 53%, 80%, 100% { transform: translateY(0); }
+            40%, 43% { transform: translateY(-30px); }
+            70% { transform: translateY(-15px); }
+            90% { transform: translateY(-4px); }
+        }
+        
+        @keyframes wiggle {
+            0%, 7% { transform: rotateZ(0); }
+            15% { transform: rotateZ(-15deg); }
+            20% { transform: rotateZ(10deg); }
+            25% { transform: rotateZ(-10deg); }
+            30% { transform: rotateZ(6deg); }
+            35% { transform: rotateZ(-4deg); }
+            40%, 100% { transform: rotateZ(0); }
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg) scale(1); }
+            25% { transform: rotate(90deg) scale(1.1); }
+            50% { transform: rotate(180deg) scale(1.2); }
+            75% { transform: rotate(270deg) scale(1.1); }
+            100% { transform: rotate(360deg) scale(1); }
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(233, 30, 99, 0.7); }
+            70% { transform: scale(1.05); box-shadow: 0 0 0 10px rgba(233, 30, 99, 0); }
+            100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(233, 30, 99, 0); }
+        }
+        
+        .animate-shake { animation: shake 0.8s ease-in-out; }
+        .animate-bounce { animation: bounce 1s ease-in-out; }
+        .animate-wiggle { animation: wiggle 1s ease-in-out; }
+        .animate-spin { animation: spin 1s ease-in-out; }
+        .animate-pulse { animation: pulse 1s ease-in-out; }
+        
+        .test-container { max-width: 600px; margin: 0 auto; padding: 2rem; text-align: center; }
+        .animation-btn { margin: 10px; padding: 15px 25px; font-size: 16px; }
+    </style>
+</head>
+<body>
+    <div class="test-container">
+        <h1>🎭 Test des Animations - Bouton "Non"</h1>
+        
+        <div style="background: #f9f9f9; padding: 2rem; border-radius: 10px; margin: 2rem 0;">
+            <h2>Simulateur de Réactions Humoristiques</h2>
+            <p>Cliquez sur les boutons pour tester les animations :</p>
+            
+            <div>
+                <button id="test-btn" class="btn btn-secondary animation-btn">💔 Non merci</button>
+            </div>
+            
+            <div style="margin-top: 2rem;">
+                <button onclick="testAnimation('shake')" class="btn animation-btn">Shake</button>
+                <button onclick="testAnimation('bounce')" class="btn animation-btn">Bounce</button>
+                <button onclick="testAnimation('wiggle')" class="btn animation-btn">Wiggle</button>
+                <button onclick="testAnimation('spin')" class="btn animation-btn">Spin</button>
+                <button onclick="testAnimation('pulse')" class="btn animation-btn">Pulse</button>
+            </div>
+            
+            <div id="message-area" style="margin-top: 2rem; min-height: 100px; background: #fff; padding: 1rem; border-radius: 8px;">
+                <p>Cliquez sur une animation pour la tester !</p>
+            </div>
+        </div>
+        
+        <div style="margin-top: 2rem;">
+            <button onclick="window.location.href='card.html'" class="btn btn-primary">
+                🎯 Tester sur la vraie page
+            </button>
+        </div>
+    </div>
+
+    <script>
+        const messages = [
+            "🥺 Vraiment ? Tu es sûr(e) ? Cette personne a passé du temps à créer cette carte...",
+            "💔 Ouch ! D'accord, mais peut-être que tu pourrais reconsidérer ? Juste un petit \"oui\" ?",
+            "🤔 Et si on disait \"oui\" juste pour voir ce qui se passe ? C'est pour la science !",
+            "🥳 Plot twist ! En fait, j'ai intercepté ta réponse ! Tu as dit \"OUI\" !",
+            "🎭 JE SUIS DÉVASTÉ(E) ! COMMENT PEUX-TU FAIRE ÇA ?!"
+        ];
+        
+        let clickCount = 0;
+        
+        function testAnimation(animationType) {
+            const btn = document.getElementById('test-btn');
+            const messageArea = document.getElementById('message-area');
+            
+            // Supprimer les anciennes classes d'animation
+            btn.className = btn.className.replace(/animate-\w+/g, '');
+            
+            // Ajouter la nouvelle animation
+            btn.classList.add(`animate-${animationType}`);
+            
+            // Afficher un message humoristique
+            const message = messages[Math.floor(Math.random() * messages.length)];
+            messageArea.innerHTML = `<p style="color: #e91e63; font-size: 1.1rem;">${message}</p>`;
+            
+            // Supprimer l'animation après 1 seconde
+            setTimeout(() => {
+                btn.classList.remove(`animate-${animationType}`);
+            }, 1000);
+        }
+        
+        // Animation automatique sur le bouton principal
+        document.getElementById('test-btn').addEventListener('click', function() {
+            const animations = ['shake', 'bounce', 'wiggle', 'spin', 'pulse'];
+            const randomAnimation = animations[clickCount % animations.length];
+            testAnimation(randomAnimation);
+            
+            this.textContent = `💔 Non merci (x${++clickCount})`;
+            
+            if (clickCount >= 5) {
+                document.getElementById('message-area').innerHTML = `
+                    <p style="color: #dc3545; font-size: 1.2rem;">😅 OK j'abandonne ! Tu es vraiment têtu(e) !</p>
+                    <img src="https://media.giphy.com/media/l2Je66zG8rKqxzuNZM/giphy.gif" 
+                         style="max-width: 200px; border-radius: 10px; margin: 1rem 0;"
+                         onerror="this.style.display='none'">
+                `;
+            }
+        });
+    </script>
+</body>
+</html>

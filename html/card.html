@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>💕 Carte Saint-Valentin</title>
+    <link rel="stylesheet" href="../css/main.css">
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;600;700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="hearts-background">
+        <div class="heart heart1">💖</div>
+        <div class="heart heart2">💕</div>
+        <div class="heart heart3">💝</div>
+        <div class="heart heart4">💗</div>
+        <div class="heart heart5">💓</div>
+        <div class="heart heart6">💖</div>
+        <div class="heart heart7">💕</div>
+        <div class="heart heart8">💝</div>
+    </div>
+    
+    <!-- MODE 1: Affichage d'une carte existante -->
+    <div id="card-display-mode" class="card-container" style="display: none;">
+        <div class="card">
+            <div class="card-header">
+                <h1 class="card-title">💕 Carte de Saint-Valentin</h1>
+            </div>
+            
+            <div class="card-content">
+                <div class="sender-info">
+                    <p class="sender">De : <span>Chargement...</span></p>
+                    <p class="recipient">À : <span>Chargement...</span></p>
+                </div>
+                
+                <div class="message-section">
+                    <div class="message">
+                        <p>Chargement du message...</p>
+                    </div>
+                </div>
+                
+                <div class="activity-section">
+                    <h3 class="activity-title">🎯 Notre activité : Chargement...</h3>
+                    <div class="activity-image-container">
+                        <img src="" alt="Activité" class="activity-image" style="display: none;">
+                        <div class="image-overlay">
+                            <p class="activity-description">Chargement de l'activité...</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="card-footer">
+                <p class="date">💝 Saint-Valentin 2026</p>
+                <button onclick="window.location.href='index.html'" class="back-button">
+                    ← Créer une nouvelle carte
+                </button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- MODE 2: Interface interactive de sélection d'activités -->
+    <div id="interactive-mode" class="container" style="display: none;">
+        <!-- Affichage initial de la carte -->
+        <div id="card-display" style="display: none;">
+            <div class="card">
+                <h1 class="title">
+                    <span class="sparkle">✨</span>
+                    <span id="recipient-name">Ma Valentine</span>, 
+                    <span id="sender-name">quelqu'un</span> a une question pour toi !
+                    <span class="sparkle">✨</span>
+                </h1>
+                
+                <div class="message">
+                    <p id="card-message">Veux-tu être ma Valentine ? 💕</p>
+                </div>
+
+                <div class="buttons-container">
+                    <button class="btn btn-yes" id="accept-btn" onclick="acceptCard()">
+                        <span class="btn-text">💕 Oui !</span>
+                    </button>
+                    <button class="btn btn-no" id="decline-btn" onclick="declineCard()">
+                        <span class="btn-text">💔 Non merci</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Sélection d'activité -->
+        <div id="activity-selection" style="display: none;">
+            <div class="card">
+                <h2 class="title">🎯 Choisissez une activité ensemble !</h2>
+                <p class="subtitle">Que souhaiteriez-vous faire pour célébrer ? ✨</p>
+                <div id="activities-container" class="activities-grid">
+                    <!-- Les activités seront chargées ici -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Confirmation d'activité -->
+        <div id="confirmation" style="display: none;">
+            <div class="card">
+                <h2 class="title">✨ Confirmer votre choix</h2>
+                <div class="activity-preview">
+                    <div class="activity-icon-large" id="selected-activity-icon">🎯</div>
+                    <h3 id="selected-activity-name">Activité</h3>
+                    <p id="selected-activity-description">Description de l'activité</p>
+                </div>
+                
+                <div class="buttons-container">
+                    <button class="btn btn-primary" onclick="confirmActivity()">
+                        ✅ Confirmer ce choix
+                    </button>
+                    <button class="btn btn-secondary" onclick="goBackToActivities()">
+                        🔄 Choisir autre chose
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Message final -->
+        <div id="final-message" style="display: none;">
+            <div class="card">
+                <h2 class="title">🎉 Parfait !</h2>
+                <div class="celebration">
+                    <p>Votre choix a été envoyé ! 📧</p>
+                    <p>Préparez-vous pour un moment magique ! ✨</p>
+                </div>
+                
+                <div class="buttons-container">
+                    <a href="index.html" class="btn btn-primary">
+                        🏠 Créer une nouvelle carte
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Message de chargement -->
+        <div id="loading-message">
+            <div class="card">
+                <h1 class="title">
+                    <span class="sparkle">✨</span>
+                    Chargement de votre carte...
+                    <span class="sparkle">✨</span>
+                </h1>
+                
+                <div class="message">
+                    <p>Préparation de votre surprise Saint-Valentin... 🌟</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Animation de pétales -->
+    <div class="petals-container"></div>
+    
+    <!-- Scripts -->
+    <script src="../js/email-service.js?v=20260213"></script>
+    <script src="../js/app.js?v=20260213"></script>
+    <script src="../js/card.js?v=20260213"></script>
+    
+    <style>
+        /* Styles pour le mode affichage de carte */
+        .card-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 2rem;
+        }
+        
+        .card-container .card {
+            background: linear-gradient(145deg, rgba(255, 255, 255, 0.95) 0%, rgba(255, 240, 245, 0.95) 100%);
+            border-radius: 25px;
+            padding: 3rem;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.1);
+            max-width: 600px;
+            width: 100%;
+            text-align: center;
+            backdrop-filter: blur(10px);
+        }
+        
+        .card-header {
+            margin-bottom: 2rem;
+        }
+        
+        .card-title {
+            color: #d946ef;
+            font-family: 'Dancing Script', cursive;
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin: 0;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+        }
+        
+        .sender-info {
+            margin: 1.5rem 0;
+        }
+        
+        .sender, .recipient {
+            font-size: 1.2rem;
+            margin: 0.5rem 0;
+            color: #4a5568;
+        }
+        
+        .sender span, .recipient span {
+            color: #e91e63;
+            font-weight: bold;
+        }
+        
+        .message-section {
+            margin: 2rem 0;
+            padding: 1.5rem;
+            background: rgba(233, 30, 99, 0.1);
+            border-radius: 15px;
+            border-left: 4px solid #e91e63;
+        }
+        
+        .message-section .message p {
+            font-size: 1.3rem;
+            font-style: italic;
+            color: #2d3748;
+            margin: 0;
+            line-height: 1.6;
+        }
+        
+        .activity-section {
+            margin: 2rem 0;
+        }
+        
+        .activity-title {
+            color: #9c27b0;
+            font-size: 1.4rem;
+            margin-bottom: 1rem;
+        }
+        
+        .activity-image-container {
+            position: relative;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+        }
+        
+        .activity-image {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+        
+        .activity-image:hover {
+            transform: scale(1.02);
+        }
+        
+        .image-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(transparent, rgba(0, 0, 0, 0.7));
+            color: white;
+            padding: 1.5rem;
+        }
+        
+        .activity-description {
+            margin: 0;
+            font-size: 1.1rem;
+            font-weight: 500;
+        }
+        
+        .card-footer {
+            margin-top: 2rem;
+            padding-top: 1.5rem;
+            border-top: 2px solid rgba(233, 30, 99, 0.2);
+        }
+        
+        .date {
+            color: #9c27b0;
+            font-size: 1.1rem;
+            margin: 1rem 0;
+        }
+        
+        .back-button {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+        
+        .back-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+        }
+        
+        /* Styles pour les activités interactives */
+        .activities-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+        
+        .activity-card {
+            background: linear-gradient(145deg, rgba(255, 255, 255, 0.9) 0%, rgba(255, 240, 245, 0.9) 100%);
+            border-radius: 15px;
+            padding: 1.5rem;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+        
+        .activity-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+            border-color: #e91e63;
+        }
+        
+        .activity-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            display: block;
+        }
+        
+        .activity-name {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: #2d3748;
+            margin: 0.5rem 0;
+        }
+        
+        .activity-desc {
+            font-size: 0.9rem;
+            color: #666;
+            margin: 0;
+        }
+        
+        /* Animation de pétales */
+        .petals-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+        
+        .petal {
+            position: absolute;
+            top: -50px;
+            font-size: 20px;
+            animation: fall linear infinite;
+        }
+        
+        @keyframes fall {
+            0% {
+                transform: translateY(-50px) rotate(0deg);
+            }
+            100% {
+                transform: translateY(100vh) rotate(360deg);
+            }
+        }
+        
+        /* Animations humoristiques pour le bouton "Non" */
+        @keyframes shake {
+            0%, 20%, 40%, 60%, 80%, 100% { transform: translateX(0); }
+            10%, 30%, 50%, 70%, 90% { transform: translateX(-10px); }
+        }
+        
+        @keyframes bounce {
+            0%, 20%, 53%, 80%, 100% { transform: translateY(0); }
+            40%, 43% { transform: translateY(-30px); }
+            70% { transform: translateY(-15px); }
+            90% { transform: translateY(-4px); }
+        }
+        
+        @keyframes flip {
+            0% { transform: perspective(400px) rotateY(0); }
+            40% { transform: perspective(400px) translateZ(150px) rotateY(170deg); }
+            50% { transform: perspective(400px) translateZ(150px) rotateY(190deg) scale(1.2); }
+            80% { transform: perspective(400px) rotateY(360deg) scale(1); }
+            100% { transform: perspective(400px) scale(1); }
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg) scale(1); }
+            25% { transform: rotate(90deg) scale(1.1); }
+            50% { transform: rotate(180deg) scale(1.2); }
+            75% { transform: rotate(270deg) scale(1.1); }
+            100% { transform: rotate(360deg) scale(1); }
+        }
+        
+        @keyframes dramatic {
+            0% { transform: scale(1) rotate(0deg); }
+            25% { transform: scale(1.2) rotate(-5deg); }
+            50% { transform: scale(0.8) rotate(5deg); }
+            75% { transform: scale(1.1) rotate(-3deg); }
+            100% { transform: scale(1) rotate(0deg); }
+        }
+        
+        @keyframes wiggle {
+            0%, 7% { transform: rotateZ(0); }
+            15% { transform: rotateZ(-15deg); }
+            20% { transform: rotateZ(10deg); }
+            25% { transform: rotateZ(-10deg); }
+            30% { transform: rotateZ(6deg); }
+            35% { transform: rotateZ(-4deg); }
+            40%, 100% { transform: rotateZ(0); }
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(233, 30, 99, 0.7); }
+            70% { transform: scale(1.05); box-shadow: 0 0 0 10px rgba(233, 30, 99, 0); }
+            100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(233, 30, 99, 0); }
+        }
+        
+        @keyframes fadeOut {
+            0% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.5; transform: scale(0.8); }
+            100% { opacity: 1; transform: scale(1); }
+        }
+        
+        /* Classes d'animation pour les boutons */
+        .animate-shake { animation: shake 0.8s ease-in-out; }
+        .animate-bounce { animation: bounce 1s ease-in-out; }
+        .animate-flip { animation: flip 1s ease-in-out; }
+        .animate-spin { animation: spin 1s ease-in-out; }
+        .animate-dramatic { animation: dramatic 1.2s ease-in-out; }
+        .animate-wiggle { animation: wiggle 1s ease-in-out; }
+        .animate-pulse { animation: pulse 1s ease-in-out; }
+        .animate-fadeOut { animation: fadeOut 1s ease-in-out; }
+        
+        /* Effet spécial sur le bouton "Non" au survol */
+        .btn-no:hover {
+            animation: wiggle 0.5s ease-in-out;
+        }
+        
+        /* Animation du contenu principal */
+        .card {
+            transition: all 0.3s ease;
+        }
+        
+        /* Style pour la réaction finale */
+        .final-no-reaction {
+            background: linear-gradient(45deg, #ff6b6b, #ffa726);
+            border-radius: 20px;
+            padding: 2rem;
+            box-shadow: 0 20px 40px rgba(255, 107, 107, 0.3);
+            animation: dramatic 1s ease-in-out;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .card-container .card {
+                padding: 2rem;
+                margin: 1rem;
+            }
+            
+            .card-title {
+                font-size: 2rem;
+            }
+            
+            .message-section .message p {
+                font-size: 1.1rem;
+            }
+            
+            .activities-grid {
+                grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+                gap: 1rem;
+            }
+        }
+    </style>
+</body>
+</html>
