@@ -69,7 +69,6 @@ function createCard() {
         id: generateId(),
         sender: formData.get('senderName') || 'Quelqu\'un de spécial',
         recipient: formData.get('recipientName') || 'Toi',
-        senderEmail: formData.get('senderEmail') || '',
         message: formData.get('message') || 'Veux-tu être ma Valentine ? 💕',
         cardStyle: formData.get('cardStyle') || 'romantic',
         createdAt: new Date().toISOString(),
@@ -86,13 +85,12 @@ function createCard() {
     
     // Sauvegarder
     if (saveCard(cardData)) {
-        // Stocker pour l'interface interactive
-        sessionStorage.setItem('currentCardId', cardData.id);
-        console.log('📋 ID stocké pour interface interactive');
+        // Générer le lien de partage initial
+        const shareLink = generateCardLink(cardData.id);
+        console.log('� Lien généré pour partage initial:', shareLink);
         
-        // Rediriger vers l'interface interactive
-        console.log('🔄 Redirection vers card.html...');
-        window.location.href = 'card.html';
+        // Afficher le lien de partage au lieu de rediriger directement
+        showShareLink(shareLink, cardData);
         return true;
     } else {
         alert('❌ Erreur lors de la création de la carte');
@@ -108,6 +106,73 @@ function handleFormSubmit(event) {
     
     createCard();
     return false;
+}
+
+// Affichage du lien de partage
+function showShareLink(shareLink, cardData) {
+    // Masquer le formulaire
+    const form = document.getElementById('valentine-form');
+    const card = form.closest('.card');
+    
+    form.style.display = 'none';
+    
+    // Créer l'interface de partage
+    const shareInterface = document.createElement('div');
+    shareInterface.className = 'share-interface';
+    shareInterface.innerHTML = `
+        <div class="celebration">
+            <h2 style="color: #d63384; margin-bottom: 1rem;">🎉 Votre carte est prête !</h2>
+            <p>Carte créée pour <strong>${cardData.recipient}</strong> par <strong>${cardData.sender}</strong></p>
+        </div>
+        
+        <div style="background: #ffe6f2; padding: 1.5rem; border-radius: 12px; margin: 1.5rem 0; border: 2px solid #ff69b4;">
+            <h3 style="color: #d63384; margin-bottom: 1rem;">📤 Partagez votre carte :</h3>
+            <div style="background: #fff; padding: 1rem; border-radius: 8px; margin: 1rem 0; word-break: break-all; font-family: monospace; font-size: 0.9rem; border: 1px solid #ddd;">
+                ${shareLink}
+            </div>
+            <div style="margin-bottom: 1rem;">
+                <button onclick="copyShareLink('${shareLink}')" class="btn btn-primary" style="margin-right: 1rem;">📋 Copier le lien</button>
+                <button onclick="previewCard('${shareLink}')" class="btn btn-secondary">👁️ Prévisualiser</button>
+            </div>
+            
+            <div style="background: #d1ecf1; padding: 1rem; border-radius: 8px; border: 1px solid #bee5eb; margin-top: 1rem;">
+                <strong>💡 Comment ça marche :</strong><br>
+                1. Envoyez ce lien à votre Valentine<br>
+                2. Elle répondra à votre question et choisira une activité<br>
+                3. Elle vous renverra le lien avec sa réponse ! 💕
+            </div>
+        </div>
+        
+        <div class="buttons-container">
+            <button onclick="createNewCard()" class="btn btn-outline">🆕 Créer une nouvelle carte</button>
+        </div>
+    `;
+    
+    card.appendChild(shareInterface);
+}
+
+function copyShareLink(link) {
+    if (navigator.clipboard) {
+        navigator.clipboard.writeText(link).then(() => {
+            alert('✅ Lien copié ! Vous pouvez maintenant le partager 📤');
+        });
+    } else {
+        const textArea = document.createElement('textarea');
+        textArea.value = link;
+        document.body.appendChild(textArea);
+        textArea.select();
+        document.execCommand('copy');
+        document.body.removeChild(textArea);
+        alert('✅ Lien copié ! Vous pouvez maintenant le partager 📤');
+    }
+}
+
+function previewCard(link) {
+    window.open(link, '_blank');
+}
+
+function createNewCard() {
+    location.reload();
 }
 
 // Initialisation
@@ -146,3 +211,7 @@ document.addEventListener('DOMContentLoaded', function() {
 // Export global pour les tests
 window.createCard = createCard;
 window.handleFormSubmit = handleFormSubmit;
+window.showShareLink = showShareLink;
+window.copyShareLink = copyShareLink;
+window.previewCard = previewCard;
+window.createNewCard = createNewCard;

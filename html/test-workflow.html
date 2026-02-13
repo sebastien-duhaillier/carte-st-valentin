@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🧪 Test Workflow Simplifié</title>
+    <link rel="stylesheet" href="../css/main.css">
+</head>
+<body>
+    <div class="container">
+        <div class="card">
+            <h1>🧪 Test Workflow Simplifié</h1>
+            
+            <div class="test-section">
+                <h2>📝 Étape 1 : Création de carte</h2>
+                <p>✅ Formulaire sans email</p>
+                <p>✅ Génération du lien initial</p>
+                <p>✅ Instructions de partage claires</p>
+            </div>
+            
+            <div class="test-section">
+                <h2>💌 Étape 2 : Réception de la carte</h2>
+                <p>✅ Interface "Oui/Non"</p>
+                <p>✅ Sélection d'activité après "Oui"</p>
+                <p>✅ Génération du lien avec réponse</p>
+            </div>
+            
+            <div class="test-section">
+                <h2>🔗 Workflow des liens</h2>
+                <div style="background: #f8f9fa; padding: 1rem; border-radius: 8px; margin: 1rem 0;">
+                    <strong>Lien 1 :</strong> Créateur → Destinataire (question)<br>
+                    <strong>Lien 2 :</strong> Destinataire → Créateur (réponse + activité)
+                </div>
+            </div>
+            
+            <div class="buttons-container">
+                <a href="index.html" class="btn btn-primary">🏠 Tester la création</a>
+                <button onclick="createDemoCard()" class="btn btn-secondary">🎭 Tester l'interface</button>
+            </div>
+            
+            <div id="status" style="margin-top: 2rem; padding: 1rem; background: #d4edda; border-radius: 8px;">
+                <strong>✅ Status :</strong> Workflow simplifié sans email implémenté !
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        function createDemoCard() {
+            // Créer une carte de démonstration
+            const demoCard = {
+                id: 'demo-' + Date.now(),
+                sender: 'Alice',
+                recipient: 'Bob',
+                message: 'Veux-tu être ma Valentine ? 💕',
+                cardStyle: 'romantic',
+                createdAt: new Date().toISOString(),
+                activity: null
+            };
+            
+            // Sauvegarder
+            const cards = JSON.parse(localStorage.getItem('valentineCards') || '{}');
+            cards[demoCard.id] = demoCard;
+            localStorage.setItem('valentineCards', JSON.stringify(cards));
+            
+            // Rediriger vers l'interface
+            window.location.href = `card.html?card=${demoCard.id}`;
+        }
+    </script>
+</body>
+</html>

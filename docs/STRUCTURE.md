@@ -10,8 +10,6 @@
 - **`js/`** - Scripts JavaScript
   - `app.js` - Script principal pour la création de cartes
   - `card.js` - Script pour l'affichage et interaction des cartes
-  - `email-service.js` - Configuration EmailJS
-  - `script.js` - Ancien script conservé comme référence
   
 - **`html/`** - Pages HTML
   - `index.html` - Page de création de cartes (nouvelle version)
@@ -52,5 +50,6 @@
 - ✅ Contraste garanti pour la lisibilité
 
 ## 🔧 Configuration
-La configuration EmailJS se trouve dans `js/email-service.js`.
-Pour modifier les paramètres d'envoi d'emails, éditer ce fichier.
+
+Le projet est maintenant entièrement statique, sans dépendance externe.
+La configuration se fait uniquement via les paramètres dans les fichiers JavaScript.

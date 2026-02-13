@@ -315,14 +315,21 @@ function confirmActivity() {
         document.getElementById('confirmation').style.display = 'none';
         document.getElementById('final-message').style.display = 'block';
         
-        // Ajouter le lien de partage
+        // Ajouter le lien de partage avec instructions
         const celebration = document.querySelector('#final-message .celebration');
         celebration.innerHTML += `
-            <p><strong>Lien de partage :</strong></p>
-            <div style="background: #f0f0f0; padding: 1rem; border-radius: 8px; margin: 1rem 0; word-break: break-all; font-family: monospace; font-size: 0.9rem;">
-                ${shareLink}
+            <div style="background: #ffe6f2; padding: 1.5rem; border-radius: 12px; margin: 1.5rem 0; border: 2px solid #ff69b4;">
+                <h4 style="color: #d63384; margin-bottom: 1rem;">🎉 Parfait ! Voici le lien avec votre réponse :</h4>
+                <div style="background: #fff; padding: 1rem; border-radius: 8px; margin: 1rem 0; word-break: break-all; font-family: monospace; font-size: 0.9rem; border: 1px solid #ddd;">
+                    ${shareLink}
+                </div>
+                <button onclick="copyLink('${shareLink}')" class="btn btn-secondary" style="margin-right: 1rem;">📋 Copier le lien</button>
+                <div style="margin-top: 1rem; padding: 1rem; background: #fff3cd; border-radius: 8px; border: 1px solid #ffeaa7;">
+                    <strong>📤 Instructions :</strong><br>
+                    Partagez ce lien à la personne qui vous a envoyé la carte !<br>
+                    Elle pourra voir votre réponse et l'activité que vous avez choisie ensemble 💕
+                </div>
             </div>
-            <button onclick="copyLink('${shareLink}')" class="btn btn-secondary">📋 Copier le lien</button>
         `;
         
         sessionStorage.removeItem('currentCardId');
