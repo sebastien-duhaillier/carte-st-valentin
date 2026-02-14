@@ -2,7 +2,7 @@
 // GESTION DES CARTES - CARD.JS
 // ================================
 
-console.log('🎴 Card.js chargé - VERSION 2026-02-13');
+console.log('🎴 Card.js chargé - VERSION FINALE 2026-02-14');
 
 // Configuration des activités (sans images locales)
 const ACTIVITIES = [
@@ -145,8 +145,11 @@ function displayExistingCard(cardId) {
 function startInteractiveMode() {
     console.log('🎯 Démarrage mode interactif');
     
-    const cardId = sessionStorage.getItem('currentCardId');
-    console.log('📋 ID carte temporaire:', cardId);
+    // Récupérer l'ID depuis l'URL d'abord, sinon depuis sessionStorage
+    const urlParams = new URLSearchParams(window.location.search);
+    let cardId = urlParams.get('card') || sessionStorage.getItem('currentCardId');
+    
+    console.log('📋 ID carte pour mode interactif:', cardId);
     
     if (!cardId) {
         showNoCardMessage();
@@ -154,12 +157,24 @@ function startInteractiveMode() {
     }
     
     currentCard = getCard(cardId);
-    console.log('📄 Carte récupérée:', currentCard);
+    console.log('📄 Carte récupérée pour mode interactif:', currentCard);
     
     if (!currentCard) {
         showNoCardMessage();
         return;
     }
+    
+    // Si la carte a déjà une activité, afficher en mode final
+    if (currentCard.activity) {
+        console.log('🎯 Carte avec activité, basculement vers mode affichage');
+        displayExistingCard(cardId);
+        return;
+    }
+    
+    console.log('✅ Passage en mode interactif');
+    
+    // Stocker l'ID pour l'interface interactive
+    sessionStorage.setItem('currentCardId', cardId);
     
     // Afficher le mode interactif
     document.getElementById('card-display-mode').style.display = 'none';
@@ -465,12 +480,29 @@ document.addEventListener('DOMContentLoaded', function() {
     const cardId = urlParams.get('card');
     
     if (cardId) {
-        // Mode affichage carte existante
-        console.log('📖 Mode affichage carte:', cardId);
-        displayExistingCard(cardId);
+        console.log('📋 ID carte depuis URL:', cardId);
+        
+        // Récupérer la carte pour déterminer le mode
+        const cardData = getCard(cardId);
+        
+        if (!cardData) {
+            console.log('❌ Carte non trouvée:', cardId);
+            showError('Carte non trouvée');
+            return;
+        }
+        
+        if (cardData.activity) {
+            // Mode affichage carte complète avec activité
+            console.log('📖 Mode affichage carte complète');
+            displayExistingCard(cardId);
+        } else {
+            // Mode interface interactive pour choisir l'activité
+            console.log('🎯 Mode interface interactive');
+            startInteractiveMode();
+        }
     } else {
-        // Mode interface interactive
-        console.log('🎯 Mode interface interactive');
+        // Pas d'ID dans l'URL, essayer le mode interactif
+        console.log('🎯 Pas d\'ID URL, tentative mode interactif');
         startInteractiveMode();
     }
 });

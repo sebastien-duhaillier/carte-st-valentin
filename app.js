@@ -2,7 +2,7 @@
 // APPLICATION SAINT-VALENTIN
 // ================================
 
-console.log('🚀 App.js chargé - VERSION 2026-02-13');
+console.log('🚀 App.js chargé - VERSION FINALE 2026-02-14');
 
 // Configuration
 const CONFIG = {
